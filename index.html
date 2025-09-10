@@ -36,18 +36,31 @@
             white-space: nowrap;
             margin: 0 auto;
             animation: typewriter 3s steps(40, end), blink 0.75s step-end infinite;
+            max-width: 100%;
+        }
+        
+        @media (max-width: 640px) {
+            .animate-typewriter {
+                white-space: normal;
+                border-right: none;
+                animation: fadeIn 1.5s ease-out forwards;
+                text-align: center;
+                line-height: 1.4;
+            }
         }
         
         .card-container {
             perspective: 1000px;
             width: 100%;
-            height: 500px;
+            height: auto;
+            min-height: 400px;
         }
         
         .card-flip {
             position: relative;
             width: 100%;
             height: 100%;
+            min-height: 400px;
             transition: transform 0.8s;
             transform-style: preserve-3d;
             cursor: pointer;
@@ -61,6 +74,7 @@
             position: absolute;
             width: 100%;
             height: 100%;
+            min-height: 400px;
             backface-visibility: hidden;
             border-radius: 1rem;
             box-shadow: 0 10px 25px rgba(0,0,0,0.15);
@@ -69,18 +83,39 @@
             justify-content: space-between;
         }
         
+        @media (min-width: 640px) {
+            .card-container {
+                min-height: 500px;
+            }
+            .card-flip {
+                min-height: 500px;
+            }
+            .card-side {
+                min-height: 500px;
+            }
+        }
+        
         .card-front {
             background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
             color: white;
-            padding: 2rem;
+            padding: 1.5rem;
         }
         
         .card-back {
             background: white;
             color: #374151;
             transform: rotateY(180deg);
-            padding: 2rem;
+            padding: 1.5rem;
             border: 2px solid #e5e7eb;
+        }
+        
+        @media (min-width: 640px) {
+            .card-front {
+                padding: 2rem;
+            }
+            .card-back {
+                padding: 2rem;
+            }
         }
         
         .contact-item {
@@ -115,42 +150,45 @@
                 <!-- Front Side -->
                 <div class="card-side card-front">
                     <!-- Logo -->
-                    <div class="text-center mb-6">
+                    <div class="text-center mb-3 sm:mb-4 md:mb-6">
                         <img src="https://customer-assets.emergentagent.com/job_care-card-digital/artifacts/h6qux4mt_Screenshot%202025-09-09%20155913.png" 
                              alt="OM Health Care Logo" 
-                             class="w-32 h-32 mx-auto rounded-lg shadow-lg">
+                             class="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 mx-auto rounded-lg shadow-lg">
                     </div>
                     
                     <!-- Company Name -->
-                    <div class="text-center mb-4">
-                        <h1 class="text-2xl font-bold animate-fadeIn">OM HEALTH CARE</h1>
+                    <div class="text-center mb-2 sm:mb-3 md:mb-4">
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-bold animate-fadeIn leading-tight">OM HEALTH CARE</h1>
                     </div>
                     
                     <!-- Tagline -->
-                    <div class="text-center mb-8">
-                        <p class="text-lg italic animate-typewriter inline-block">Caring for Your Health, Always</p>
+                    <div class="text-center mb-4 sm:mb-6 md:mb-8 px-2">
+                        <p class="text-sm sm:text-base md:text-lg italic animate-typewriter leading-relaxed">Caring for Your Health, Always</p>
                     </div>
                     
                     <!-- Bottom Section -->
-                    <div class="flex justify-between items-end text-sm mt-auto">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end space-y-3 sm:space-y-4 lg:space-y-0 lg:space-x-4 text-xs sm:text-sm mt-auto pt-2">
                         <!-- DL Numbers -->
-                        <div class="space-y-1">
-                            <div>DL No: 474818</div>
-                            <div>DL No: 474819</div>
-                            <div>DL No: 474820</div>
-                            <div>DL No: 474821</div>
+                        <div class="flex-shrink-0 w-full lg:w-auto">
+                            <div class="font-bold mb-1 sm:mb-2 text-xs sm:text-sm">DL No.</div>
+                            <div class="space-y-0.5 sm:space-y-1 text-xs leading-tight">
+                                <div>MH20 : 474818</div>
+                                <div>MH20B : 474820</div>
+                                <div>MH21 : 474819</div>
+                                <div>MH21B : 474821</div>
+                            </div>
                         </div>
                         
                         <!-- FSSAI -->
-                        <div class="text-center">
-                            <div class="text-xs mb-1 font-semibold">FSSAI</div>
-                            <div class="text-xs">21522020000259</div>
+                        <div class="text-left lg:text-center flex-shrink-0 w-full lg:w-auto">
+                            <div class="text-xs sm:text-sm mb-1 font-semibold">FSSAI</div>
+                            <div class="text-xs leading-tight break-all">21522020000259</div>
                         </div>
                         
                         <!-- GSTIN -->
-                        <div class="text-right">
-                            <div class="text-xs">GSTIN:</div>
-                            <div class="text-xs">27AFMPJ1804J1ZF</div>
+                        <div class="text-left lg:text-right flex-shrink-0 w-full lg:w-auto">
+                            <div class="text-xs sm:text-sm font-semibold">GSTIN:</div>
+                            <div class="text-xs leading-tight break-all">27AFMPJ1804J1ZF</div>
                         </div>
                     </div>
                 </div>
@@ -158,42 +196,42 @@
                 <!-- Back Side -->
                 <div class="card-side card-back">
                     <!-- Heading -->
-                    <div class="text-center mb-8">
-                        <h2 class="text-3xl font-bold text-gray-700 animate-fadeIn">Contact Us</h2>
-                        <div class="w-24 h-1 bg-gray-400 mx-auto mt-2 rounded"></div>
+                    <div class="text-center mb-6 sm:mb-8">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 animate-fadeIn leading-tight">Contact Us</h2>
+                        <div class="w-20 sm:w-24 h-1 bg-gray-400 mx-auto mt-2 rounded"></div>
                     </div>
                     
                     <!-- Contact Details -->
-                    <div class="space-y-6 mb-8 flex-grow">
+                    <div class="space-y-4 sm:space-y-6 mb-6 sm:mb-8 flex-grow">
                         <!-- Phone -->
                         <div class="contact-item cursor-pointer" onclick="event.stopPropagation(); handlePhoneClick()">
-                            <div class="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-50">
-                                <div class="text-2xl">📞</div>
-                                <div>
-                                    <div class="font-semibold">Phone</div>
-                                    <div class="text-gray-600">+91 8898226177</div>
+                            <div class="flex items-center space-x-3 sm:space-x-4 p-2 sm:p-3 rounded-lg hover:bg-gray-50">
+                                <div class="text-xl sm:text-2xl flex-shrink-0">📞</div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-semibold text-sm sm:text-base">Phone</div>
+                                    <div class="text-gray-600 text-sm sm:text-base">+91 8898226177</div>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Email -->
                         <div class="contact-item cursor-pointer" onclick="event.stopPropagation(); handleEmailClick()">
-                            <div class="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-50">
-                                <div class="text-2xl">✉️</div>
-                                <div>
-                                    <div class="font-semibold">Email</div>
-                                    <div class="text-gray-600">omheathcare24@gmail.com</div>
+                            <div class="flex items-center space-x-3 sm:space-x-4 p-2 sm:p-3 rounded-lg hover:bg-gray-50">
+                                <div class="text-xl sm:text-2xl flex-shrink-0">✉️</div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-semibold text-sm sm:text-base">Email</div>
+                                    <div class="text-gray-600 text-sm sm:text-base break-all">omheathcare24@gmail.com</div>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Address -->
                         <div class="contact-item">
-                            <div class="flex items-start space-x-4 p-3 rounded-lg">
-                                <div class="text-2xl mt-1">📍</div>
-                                <div>
-                                    <div class="font-semibold mb-2">Address</div>
-                                    <div class="text-gray-600 text-sm leading-relaxed">
+                            <div class="flex items-start space-x-3 sm:space-x-4 p-2 sm:p-3 rounded-lg">
+                                <div class="text-xl sm:text-2xl mt-1 flex-shrink-0">📍</div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-semibold mb-2 text-sm sm:text-base">Address</div>
+                                    <div class="text-gray-600 text-xs sm:text-sm leading-relaxed">
                                         Shop No. 10/11, B Wing, Rashmi Harsh CHS,<br>
                                         Near GCC Club, Hatkesh Udyog Nagar,<br>
                                         Mira Road (East), Thane - 401107
@@ -201,7 +239,7 @@
                                     
                                     <!-- Find Us Button -->
                                     <button onclick="event.stopPropagation(); openGoogleMaps()" 
-                                            class="find-us-btn text-white px-6 py-3 rounded-lg font-semibold mt-4 inline-block">
+                                            class="find-us-btn text-white px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-semibold mt-3 sm:mt-4 inline-block text-sm sm:text-base">
                                         Find Us on Maps
                                     </button>
                                 </div>
@@ -210,11 +248,11 @@
                     </div>
                     
                     <!-- Home Delivery Info -->
-                    <div class="text-center p-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 mt-auto">
-                        <div class="text-lg font-semibold text-gray-700 mb-1">
+                    <div class="text-center p-3 sm:p-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 mt-auto">
+                        <div class="text-base sm:text-lg font-semibold text-gray-700 mb-1">
                             🚚 Home Delivery Available
                         </div>
-                        <div class="text-gray-600">
+                        <div class="text-gray-600 text-sm sm:text-base">
                             9 AM – 11 PM
                         </div>
                     </div>
